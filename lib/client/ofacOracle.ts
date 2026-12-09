@@ -33,16 +33,25 @@ async function fetchSanctionsApi(
   baseUrl: string,
   address: string,
 ): Promise<boolean> {
-  const origin = baseUrl.replace(/\/+$/, "");
-  if (!origin.startsWith("https://") && !origin.startsWith("http://")) {
-    throw new Error(`Invalid NEXT_PUBLIC_SANCTIONS_API_URL: ${baseUrl}`);
+  let base: URL;
+  try {
+    base = new URL(baseUrl.trim());
+  } catch {
+    throw new Error("NEXT_PUBLIC_SANCTIONS_API_URL must be a valid https:// URL");
   }
+  if (base.protocol !== "https:" || base.username || base.password) {
+    throw new Error("NEXT_PUBLIC_SANCTIONS_API_URL must use an https:// origin without credentials");
+  }
+  const basePath = base.pathname.replace(/\/+$/, "");
+  const endpoint = new URL(base.origin);
+  endpoint.pathname = `${basePath}/v1/check/${encodeURIComponent(address)}`;
+  endpoint.searchParams.set("only", "sanctions");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), HTTP_TIMEOUT_MS);
   try {
     // Keyless browser GET only — never send Authorization headers from a static bundle.
     const res = await fetch(
-      `${origin}/v1/check/${encodeURIComponent(address)}?only=sanctions`,
+      endpoint.toString(),
       {
         method: "GET",
         headers: { Accept: "application/json" },
