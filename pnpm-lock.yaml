@@ -66,20 +66,20 @@ importers:
         specifier: 1.8.24
         version: 1.8.24(@ethersproject/sha2@5.8.0)(@types/react@18.3.12)(@vercel/functions@3.3.4)(bufferutil@4.0.8)(ethers@6.17.0(bufferutil@4.0.8)(utf-8-validate@5.0.10))(react@18.3.1)(typescript@5.6.3)(use-sync-external-store@1.7.0(react@18.3.1))(utf-8-validate@5.0.10)(zod@3.23.8)
       '@snowbridge/api':
-        specifier: 1.2.4
-        version: 1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)
+        specifier: 1.2.5
+        version: 1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)
       '@snowbridge/base-types':
-        specifier: 1.2.4
-        version: 1.2.4
+        specifier: 1.2.5
+        version: 1.2.5
       '@snowbridge/contract-types':
-        specifier: 1.2.4
-        version: 1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)
+        specifier: 1.2.5
+        version: 1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)
       '@snowbridge/provider-ethers':
-        specifier: 1.2.4
-        version: 1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)
+        specifier: 1.2.5
+        version: 1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)
       '@snowbridge/registry':
-        specifier: 1.2.4
-        version: 1.2.4
+        specifier: 1.2.5
+        version: 1.2.5
       '@talismn/connect-components':
         specifier: 1.1.9
         version: 1.1.9(@polkadot/api@17.0.2(bufferutil@4.0.8)(utf-8-validate@5.0.10))(@polkadot/extension-inject@0.64.1(@polkadot/api@17.0.2(bufferutil@4.0.8)(utf-8-validate@5.0.10))(@polkadot/util@14.0.3)(bufferutil@4.0.8)(utf-8-validate@5.0.10))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -1980,23 +1980,23 @@ packages:
   '@scure/sr25519@0.2.0':
     resolution: {integrity: sha512-uUuLP7Z126XdSizKtrCGqYyR3b3hYtJ6Fg/XFUXmc2//k2aXHDLqZwFeXxL97gg4XydPROPVnuaHGF2+xriSKg==}
 
-  '@snowbridge/api@1.2.4':
-    resolution: {integrity: sha512-Z9ju9mREyFd6DwHuk++UZDiS3vVwZxrB3sKJQBkuJU05koa2NaEjmhqrIVTH0jpkpOEYrx63MvKOcXihRl8Ccg==}
+  '@snowbridge/api@1.2.5':
+    resolution: {integrity: sha512-wWaEbyEPEYm5NUlQYHl3E6sm5U4jFqE21PodGkTmqSeviortY1SEDmYwNLfxrVESa1nug/idx5J1/HY0D4s1TA==}
 
-  '@snowbridge/base-types@1.2.4':
-    resolution: {integrity: sha512-kJTm5Q03VVdDvsSaIJ4EaZbSlPVYeAKrWM49NeEGtXGePO8P5QuO6whhwSSlcM+PbD4qavTacOFBV/WpjVGZMw==}
+  '@snowbridge/base-types@1.2.5':
+    resolution: {integrity: sha512-sfa1tJ38hlox40gqiy5AE8jP3PIls9VE8i7bXipXnVhZI9kL6QD7aronVdb2heZg/556iwMa4HPRBlqbAzRDnA==}
 
-  '@snowbridge/contract-types@1.2.4':
-    resolution: {integrity: sha512-+6/BhgalAHL4pm5R6v2pWNPHrz1PM3/yx3RE//Db0q3OQXNrmA+WB1XJDq/O+e856VYhGU7Y2umBSHfR2fCyUA==}
+  '@snowbridge/contract-types@1.2.5':
+    resolution: {integrity: sha512-bC7MgUgIfwT6TjoS7vh+hxmoG3VjTTv5xyWMW5aGVN9MNzf2/WGO+dtf9PqEUVTD2dFZJ1r5wK07u6f/zmuOCA==}
 
-  '@snowbridge/contracts@1.2.4':
-    resolution: {integrity: sha512-VUWJJMAKw4lmqzDCo2X57oJ3qyV/bG3VnXWQHxGs15tqjlHf4RAAMCEya5+ZzUDtOGgw+HWisyhnVPZscVeK7Q==}
+  '@snowbridge/contracts@1.2.5':
+    resolution: {integrity: sha512-HdsHBXsdnqXHY8ELHN4RexbaZlnqweBJlobztIVNoRjrsPF4UnMIpEw3tY7LlGnclF/o+EyvrKzveIOWUtDYSA==}
 
-  '@snowbridge/provider-ethers@1.2.4':
-    resolution: {integrity: sha512-a7ajeCk6wka42gXZwJePy2+CDGcd5O8kWMYM9DaYqLHLZUe16QRadRGAegfyZza9C2HWicyExi/Tg3bwf4+ELQ==}
+  '@snowbridge/provider-ethers@1.2.5':
+    resolution: {integrity: sha512-EeskJRwmJvdrMpdEA+FSLpJGLx7z3yYEsBXsfphIloiTQvYqNQdai/CtBFOmVdBNiBCJOUBx7eIxQb9TvIrFlg==}
 
-  '@snowbridge/registry@1.2.4':
-    resolution: {integrity: sha512-Vpnb3xDKQE5R/2Iq6IDhauhLSpR7QYBMhpT4k8lZJJJEqMUs/JEJXOofiOtNAC5EVTiYH1AwLOM2O8OsJAXvjw==}
+  '@snowbridge/registry@1.2.5':
+    resolution: {integrity: sha512-OwCWL9kZSN6nxBEp3LLX+V4w2vbjDFuJGUy6N5a3AlXhk0mHOA4IM5IV0V8SrL7dNRoR64b8ooNyJBhsIdrjSQ==}
 
   '@solana-program/system@0.10.0':
     resolution: {integrity: sha512-Go+LOEZmqmNlfr+Gjy5ZWAdY5HbYzk2RBewD9QinEU/bBSzpFfzqDRT55JjFRBGJUvMgf3C2vfXEGT4i8DSI4g==}
@@ -7948,41 +7948,41 @@ snapshots:
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
 
-  '@snowbridge/api@1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
+  '@snowbridge/api@1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
     dependencies:
       '@polkadot/api': 17.0.2(bufferutil@4.0.8)(utf-8-validate@5.0.10)
       '@polkadot/keyring': 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
       '@polkadot/types': 17.0.2
       '@polkadot/util': 14.0.3
       '@polkadot/util-crypto': 14.0.3(@polkadot/util@14.0.3)
-      '@snowbridge/base-types': 1.2.4
+      '@snowbridge/base-types': 1.2.5
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@snowbridge/base-types@1.2.4': {}
+  '@snowbridge/base-types@1.2.5': {}
 
-  '@snowbridge/contract-types@1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
+  '@snowbridge/contract-types@1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
     dependencies:
-      '@snowbridge/contracts': 1.2.4
+      '@snowbridge/contracts': 1.2.5
       ethers: 6.17.0(bufferutil@4.0.8)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@snowbridge/contracts@1.2.4': {}
+  '@snowbridge/contracts@1.2.5': {}
 
-  '@snowbridge/provider-ethers@1.2.4(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
+  '@snowbridge/provider-ethers@1.2.5(bufferutil@4.0.8)(utf-8-validate@5.0.10)':
     dependencies:
-      '@snowbridge/base-types': 1.2.4
+      '@snowbridge/base-types': 1.2.5
       ethers: 6.17.0(bufferutil@4.0.8)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@snowbridge/registry@1.2.4':
+  '@snowbridge/registry@1.2.5':
     dependencies:
-      '@snowbridge/base-types': 1.2.4
+      '@snowbridge/base-types': 1.2.5
 
   '@solana-program/system@0.10.0(@solana/kit@5.5.1(bufferutil@4.0.8)(typescript@5.6.3)(utf-8-validate@5.0.10))':
     dependencies:
