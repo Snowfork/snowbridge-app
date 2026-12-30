@@ -3,6 +3,7 @@ import { Button } from "../ui/button";
 import { TransferPlanSteps, ValidationData } from "@/utils/types";
 import { LucideAlertCircle } from "lucide-react";
 import { forInterParachain, toEthereumV2, toPolkadotV2 } from "@snowbridge/api";
+import { formatEther } from "ethers";
 
 interface TransferErrorProps {
   message?: string;
@@ -28,6 +29,71 @@ export function overrideMessage(
     }
   }
   return error.message;
+}
+
+function EtherShortfall({ plan, data }: TransferErrorProps) {
+  const transfer = plan?.plan;
+  if (
+    !plan ||
+    transfer?.kind !== "ethereum->polkadot" ||
+    transfer.success !== false ||
+    data?.source.kind !== "ethereum" ||
+    data.source.id !== 1 ||
+    data.destination.kind !== "polkadot" ||
+    data.assetRegistry.environment !== "polkadot_mainnet" ||
+    transfer.input.registry.ethChainId !== 1 ||
+    transfer.input.sourceAccount !== data.formData.sourceAccount ||
+    transfer.input.amount !== data.amountInSmallestUnit ||
+    transfer.input.tokenAddress !== data.formData.token ||
+    plan.errors.length !== 1 ||
+    transfer.logs.some(
+      (log) =>
+        log.kind === toPolkadotV2.ValidationKind.Error &&
+        log.reason !== toPolkadotV2.ValidationReason.InsufficientEther,
+    ) ||
+    plan.errors[0].reason !== toPolkadotV2.ValidationReason.InsufficientEther
+  ) {
+    return null;
+  }
+
+  const { etherBalance, feeInfo } = transfer.data;
+  if (!feeInfo || etherBalance < 0n || feeInfo.totalTxCost <= etherBalance) {
+    return null;
+  }
+
+  return (
+    <div className="w-full text-sm">
+      <p className="break-words">
+        Estimated shortfall on Ethereum:{" "}
+        <strong>{formatEther(feeInfo.totalTxCost - etherBalance)} ETH</strong>.
+        Fees can change. Fund the sending account and go back to check again.
+      </p>
+      <details className="mt-2">
+        <summary className="cursor-pointer">
+          Have ETH on another network?
+        </summary>
+        <p className="my-2">
+          A direct transfer from another Ethereum account may cost less. To
+          compare a separate bridge on Bitpont, choose where the ETH is now.
+          Check the recipient, minimum received, gas and provider fees. Bitpont
+          may earn a fee. Wait for ETH to arrive on Ethereum before retrying.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {["Base", "Arbitrum", "Optimism"].map((network) => (
+            <a
+              key={network}
+              className="underline"
+              href={`https://www.bitpont.com/bridge/${network.toLowerCase()}/eth/ethereum/eth/#bridgeTicket`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              From {network}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
 }
 
 export const TransferError: FC<TransferErrorProps> = ({
@@ -62,6 +128,7 @@ export const TransferError: FC<TransferErrorProps> = ({
           </div>
         </div>
       </div>
+      <EtherShortfall plan={plan} data={data} />
       <div className="flex flex-col items-center gap-4">
         <Button variant="glass" onClick={onBack}>
           Back
