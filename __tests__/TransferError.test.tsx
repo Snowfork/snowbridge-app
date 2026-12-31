@@ -9,11 +9,16 @@ afterEach(cleanup);
 
 function blocked() {
   const registry = { environment: "polkadot_mainnet", ethChainId: 1 };
-  const formData = { sourceAccount: "test-sender", token: "test-token" };
+  const formData = {
+    sourceAccount: "test-sender",
+    beneficiary: "test-recipient",
+    token: "test-token",
+  };
+  const destination = { kind: "polkadot", id: 1000 };
   const data = {
     assetRegistry: registry,
     source: { kind: "ethereum", id: 1 },
-    destination: { kind: "polkadot" },
+    destination,
     formData,
     amountInSmallestUnit: 10n,
   } as ValidationData;
@@ -28,6 +33,8 @@ function blocked() {
     input: {
       registry,
       sourceAccount: formData.sourceAccount,
+      beneficiaryAccount: formData.beneficiary,
+      destinationParaId: destination.id,
       tokenAddress: formData.token,
       amount: 10n,
     },
@@ -61,6 +68,28 @@ test("shows the exact ETH difference and leaves retrying to the sender", () => {
   fireEvent.click(screen.getByRole("button", { name: "Back" }));
   expect(back).toHaveBeenCalledOnce();
 });
+
+test.each(["beneficiary", "destination"])(
+  "removes the old shortfall and funding links when the %s changes",
+  (field) => {
+    const { data, plan } = blocked();
+    const { rerender } = render(<TransferError data={data} plan={plan} />);
+    const toggle = screen.getByText("Have ETH on another network?");
+    fireEvent.click(toggle);
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+
+    const updated =
+      field === "beneficiary"
+        ? { ...data, formData: { ...data.formData, beneficiary: "other" } }
+        : { ...data, destination: { ...data.destination, id: 2000 } };
+    rerender(<TransferError data={updated} plan={plan} />);
+    expect(screen.queryByText(/Estimated shortfall/)).not.toBeInTheDocument();
+    expect(toggle).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByText("Transfer blocked")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Back" })).toBeEnabled();
+  },
+);
 
 test("hides funding options on other networks, changed inputs or other failures", () => {
   const { data, plan } = blocked();

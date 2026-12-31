@@ -43,6 +43,8 @@ function EtherShortfall({ plan, data }: TransferErrorProps) {
     data.assetRegistry.environment !== "polkadot_mainnet" ||
     transfer.input.registry.ethChainId !== 1 ||
     transfer.input.sourceAccount !== data.formData.sourceAccount ||
+    transfer.input.beneficiaryAccount !== data.formData.beneficiary ||
+    transfer.input.destinationParaId !== data.destination.id ||
     transfer.input.amount !== data.amountInSmallestUnit ||
     transfer.input.tokenAddress !== data.formData.token ||
     plan.errors.length !== 1 ||
